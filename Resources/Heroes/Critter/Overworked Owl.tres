@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://blrrb4xfi6wx6"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_scvy0"]
+[ext_resource type="Resource" uid="uid://bo8hgylsmuoan" path="res://Resources/Behaviors/Passive Abilities/Critter/hibernate.tres" id="2_jsk3k"]
 [ext_resource type="Resource" uid="uid://c6ixr6o3yurip" path="res://Resources/Behaviors/Basic Actions/attack_basic.tres" id="2_l5138"]
 [ext_resource type="Script" uid="uid://cg6we33ta62qy" path="res://Scripts/Heroes/HeroData.gd" id="3_jsk3k"]
 [ext_resource type="Resource" uid="uid://d304k5oh1gpbt" path="res://Resources/Leveling and experience/Basic Growth/growth_data_basic.tres" id="3_l5138"]
@@ -13,6 +14,7 @@ base_damage = 2
 base_speed = 5
 base_range = 3
 base_action = ExtResource("2_l5138")
+abilities = Array[ExtResource("1_scvy0")]([ExtResource("2_jsk3k")])
 growth_data = ExtResource("3_l5138")
 name = "Overworked Owl"
 sprites = ExtResource("4_qiasf")

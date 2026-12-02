@@ -1,5 +1,7 @@
 extends Node2D
 
+var events_visited = 0
+
 class HexAStar extends AStar2D:
 	var manager_ref: Node2D 
 	var explicit_target_id: int = -1 
@@ -10,7 +12,7 @@ class HexAStar extends AStar2D:
 			var target_y = to_id & 0xFFFFFFFF
 			var target_cell = Vector2i(target_x, target_y)
 			
-			# NEW LOGIC ENTRY: Only block if the event exists AND has NOT been visited yet!
+			# Only block if the event exists AND has NOT been visited yet
 			if manager_ref.map_events.has(target_cell):
 				var event: MapEvent = manager_ref.map_events[target_cell]
 				if not event.visited:
@@ -23,7 +25,7 @@ class HexAStar extends AStar2D:
 
 @onready var tile_map_layer: TileMapLayer = $TileMapLayer
 @onready var player: CharacterBody2D = $Player
-@onready var line_2d: Line2D = $Line2D # Direct reference to our new visual line drawer
+@onready var line_2d: Line2D = $Line2D # Direct reference to visual line drawer
 var selected_cell: Vector2i = Vector2i(-999, -999)
 
 var astar: AStar2D = HexAStar.new()
@@ -31,7 +33,7 @@ var current_path: Array[Vector2i] = []
 var is_moving: bool = false
 var map_events: Dictionary = {} 
 
-# Runtime state tracking variables for our double-click logic
+# Runtime state tracking variables for double-click logic
 var current_preview_cells: Array[Vector2i] = []
 var last_hovered_cell: Vector2i = Vector2i(-999, -999)
 
@@ -48,19 +50,19 @@ func _ready() -> void:
 		player.global_position = tile_map_layer.map_to_local(saved_cell)
 	else:
 		print("Overworld Manager: New run detected. Generating layout positions from scratch...")
-		# BRAND NEW GAME: Run your 7-tile spreadsheet recipe randomizer from scratch
+		# BRAND NEW GAME: Run the 7-tile spreadsheet recipe randomizer from scratch
 		generate_map_events()
 	
 	# 2. Let Godot's internal caching systems settle for one frame
 	await get_tree().process_frame
 	
-	# 3. Compile your A* walkway paths and paint visual icons over nodes
+	# 3. Compile our A* walkway paths and paint visual icons over nodes
 	initialize_navigation_grid()
 	line_2d.clear_points()
 	await get_tree().process_frame
 	initialize_navigation_grid()
 	snap_player_to_start()
-	line_2d.clear_points() # Make sure the line starts completely empty
+	line_2d.clear_points() # Makes sure the line starts completely empty
 
 func get_cell_id(cell: Vector2i) -> int:
 	return (cell.x << 32) | (cell.y & 0xFFFFFFFF)
@@ -92,14 +94,14 @@ func initialize_navigation_grid() -> void:
 	for cell in active_cells:
 		if map_events.has(cell):
 			var event: MapEvent = map_events[cell]
+			var source_id: int = tile_map_layer.get_cell_source_id(cell)
 			
-			# --- THE VISITED SAFETY SHIELD ---
-			# If the player has already successfully completed this node activity,
-			# skip drawing its visual graphic icon entirely!
 			if event.visited:
+				tile_map_layer.set_cell(cell, source_id, event.cleared_tile_coords)
 				continue
+				
+			tile_map_layer.set_cell(cell, source_id, event.get_active_tile_coords())
 			# ---------------------------------
-			
 			# Extract the enum key string name (e.g. "COMBAT", "SHOP", "TAVERN")
 			var fallback_string = event.EventType.keys()[event.type] 
 			
@@ -111,7 +113,7 @@ func initialize_navigation_grid() -> void:
 				tile_map_layer.add_child(icon)
 				icon.texture = final_texture
 				
-				# Position and scale using your original exact visual layout guidelines
+				# Position and scale using our original exact visual layout guidelines
 				var tile_center = tile_map_layer.map_to_local(cell)
 				icon.scale = Vector2(0.5, 0.5)
 				var icon_size = icon.texture.get_size()
@@ -159,7 +161,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		# --- CONDITION A: PLAYER CONFIRMED MOVEMENT (DOUBLE CLICK) ---
 		if event is InputEventMouseButton and event.double_click:
-			# If they double click the currently selected target, start marching!
+			# If they double click the currently selected target, start marching
 			if target_cell == selected_cell and current_preview_cells.size() > 1:
 				execute_cached_path()
 				return # Exit early
@@ -201,17 +203,11 @@ func move_to_next_hex() -> void:
 	
 	# When the step finishes
 	tween.finished.connect(func():
-		# --- BOSS PROGRESSION HOOK ---
-		# Every time the player completes a step onto a hex, increment the counter
-		# Preloads.total_steps_taken += 1, this counter is not yet implemented. Leave it for later 
-		# if we want it.
-		print("Total steps taken this game: ")
 		# ---------------------------------
 		if map_events.has(next_cell):
 			var event: MapEvent = map_events[next_cell]
 			
-			# --- THE PASSIVE TRAVERSAL FIX ---
-			# If the event has already been visited, DO NOT trigger it again!
+			# If the event has already been visited, DO NOT trigger it again
 			# Simply allow the player to pass through seamlessly like normal grass.
 			if not event.visited:
 				# Trigger the custom logic (sets visited = true)
@@ -234,6 +230,7 @@ func move_to_next_hex() -> void:
 				current_preview_cells.clear()
 				selected_cell = Vector2i(-999, -999) 
 				route_scene_transition(event)
+				events_visited += 1
 				return 
 			
 		# If there's no event, or the event was already visited, continue walking
@@ -297,21 +294,13 @@ func generate_map_events():
 	# --- PASS B: RANDOMIZE AND INJECT THE SPREADSHEET RECIPE POOL ---
 	designated_event_cells.shuffle()
 	
-	var rigid_event_recipe: Array[String] = [
-		"combat_event", 
-		"combat_event",
-		"combat_event", 
-		"combat_event",
-		"shop_event", 
-		"tavern_event", 
-		"encounter_event"
-	]
+
 	
-	var total_to_loop = min(designated_event_cells.size(), rigid_event_recipe.size())
+	var total_to_loop = min(designated_event_cells.size(), OverworldData.rigid_event_recipe.size())
 	
 	for i in range(total_to_loop):
 		var target_cell = designated_event_cells[i]
-		var chosen_resource_name = rigid_event_recipe[i]
+		var chosen_resource_name = OverworldData.rigid_event_recipe[i]
 		
 		var resource_template = Preloads.get(chosen_resource_name)
 		if resource_template:

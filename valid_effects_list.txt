@@ -4,5 +4,5 @@ status_curse_basic
 status_mark
 status_poison_basic
 status_siphon_soul
-status_stun(broom_basher)
+status_stun
 status_troll_hide

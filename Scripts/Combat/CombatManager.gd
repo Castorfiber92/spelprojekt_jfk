@@ -100,7 +100,7 @@ func emergency_exit_to_overworld() -> void:
 	for hero in PlayerData.player_party:
 		cleanup_all_slots()
 	# 2. Swap back to the overworld map scene safely
-	get_tree().change_scene_to_file("res://Scripts/Overworld/OverworldManager.tscn")
+	get_tree().change_scene_to_file("res://Scripts/Overworld/OverworldScene.tscn")
 
 func get_next_acting_hero() -> HeroSlot:
 	var candidates : Array[HeroSlot] = []
@@ -154,12 +154,16 @@ func process_stack() -> void:
 func process_effect(effect: CombatEffect):
 	# 1. Outgoing Interception Valve: Evaluates attacker passives
 	if effect.effect_owner != null:
-		for b in effect.effect_owner.active_passives:
+		var outgoing = effect.effect_owner.active_passives.duplicate()
+		outgoing.sort_custom(func(a, b): return a.data.modification_priority < b.data.modification_priority)
+		for b in outgoing:
 			b.modify_outgoing_effect(effect)
 				
 	# 2. Incoming Interception Valve: Evaluates defender passives (Armor, Mark)
 	if effect.target != null and is_instance_valid(effect.target) and effect.target.hero != null:
-		for b in effect.target.hero.active_passives:
+		var incoming = effect.target.hero.active_passives.duplicate()
+		incoming.sort_custom(func(a, b): return a.data.modification_priority < b.data.modification_priority)
+		for b in incoming:
 			b.modify_incoming_effect(effect)
 			
 func check_and_process_deaths() -> void:
@@ -174,7 +178,6 @@ func check_and_process_deaths() -> void:
 	if deaths_to_process.is_empty():
 		return
 
-	# push death triggers
 
 	for death in deaths_to_process:
 	# Trigger self-death passives on the dying hero only
@@ -359,12 +362,12 @@ func cleanup_all_slots() -> void:
 func win_combat() -> void:
 	await wait_for_input("ui_accept")
 	cleanup_all_slots()
-	get_tree().change_scene_to_file("res://Scripts/Overworld/OverworldManager.tscn")
+	get_tree().change_scene_to_file("res://Scripts/Overworld/OverworldScene.tscn")
 	
 func lose_combat():
 	await wait_for_input("ui_accept")
 	cleanup_all_slots()
-	get_tree().change_scene_to_file("res://Scripts/Overworld/OverworldManager.tscn")
+	get_tree().change_scene_to_file("res://Scripts/Overworld/OverworldScene.tscn")
 
 
 func restart_combat_with_new_enemies() -> void:

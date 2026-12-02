@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" uid="uid://d4igq00opuk1n" path="res://Resources/Behaviors/Basic Actions/Base Scripts/action_basic.gd" id="1_tiafd"]
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_u5bkq"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_lpevq"]
+
+[sub_resource type="Resource" id="Resource_n0i48"]
+script = ExtResource("3_lpevq")
+target_team = 1
+range = 1
+metadata/_custom_type_script = "uid://vyj2of1qjwbf"
 
 [resource]
 script = ExtResource("1_tiafd")
-target_team = 1
-range = 1
-crit_multiplier = 2.0
+targeting = Dictionary[int, ExtResource("3_lpevq")]({
+1: SubResource("Resource_n0i48")
+})
 trigger_on_innate_crit = true
 name = "Basic Attack"
 metadata/_custom_type_script = "uid://d4igq00opuk1n"

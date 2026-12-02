@@ -1,12 +1,20 @@
-[gd_resource type="Resource" script_class="status_poison_basic_behavior" format=3 uid="uid://c3els8cg05vxu"]
+[gd_resource type="Resource" script_class="status_poison" format=3 uid="uid://c3els8cg05vxu"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_5vs7v"]
 [ext_resource type="Script" uid="uid://db676k8rgelcr" path="res://Resources/Behaviors/Effects/Debuffs/Base Scripts/status_poison_basic.gd" id="2_agtvf"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_agtvf"]
+
+[sub_resource type="Resource" id="Resource_d5ntq"]
+script = ExtResource("3_agtvf")
+target_team = 2
+metadata/_custom_type_script = "uid://vyj2of1qjwbf"
 
 [resource]
 script = ExtResource("2_agtvf")
 type = 2
-target_team = 2
+targeting = Dictionary[int, ExtResource("3_agtvf")]({
+4: SubResource("Resource_d5ntq")
+})
 animation = ""
 base_stacks = 1
 status_type = 3

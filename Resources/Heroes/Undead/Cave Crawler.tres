@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://dtpcitsm5ptoi"]
+
+[ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_sxq2y"]
+[ext_resource type="Resource" uid="uid://dxsbyodfua6wg" path="res://Resources/Behaviors/Passive Abilities/Neutral/ghost.tres" id="2_6qtyt"]
+[ext_resource type="Resource" uid="uid://3ysv4ls6by1l" path="res://Resources/Behaviors/Basic Actions/attack_multi.tres" id="3_r5nw5"]
+[ext_resource type="Resource" uid="uid://d304k5oh1gpbt" path="res://Resources/Leveling and experience/Basic Growth/growth_data_basic.tres" id="4_xw8kv"]
+[ext_resource type="Script" uid="uid://cg6we33ta62qy" path="res://Scripts/Heroes/HeroData.gd" id="5_l6cti"]
+[ext_resource type="SpriteFrames" uid="uid://b7h27lgci1lhk" path="res://Graphics/Hero Sprites/Undead/cave_crawler_sprites.tres" id="6_6qtyt"]
+
+[resource]
+script = ExtResource("5_l6cti")
+tribe = 2
+base_HP = 10
+base_damage = 3
+base_speed = 1
+base_range = 1
+base_action = ExtResource("3_r5nw5")
+abilities = Array[ExtResource("1_sxq2y")]([ExtResource("2_6qtyt")])
+growth_data = ExtResource("4_xw8kv")
+name = "Cave Crawler"
+sprites = ExtResource("6_6qtyt")

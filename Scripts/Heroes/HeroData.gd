@@ -19,18 +19,20 @@ class_name HeroData
 @export_group("Level Data")
 @export var growth_data : HeroGrowthData
 
-func get_starting_stat(stat: Enums.StatType) -> Variant:
-
+func get_base_stat(stat: Enums.StatType, specific_tier : Enums.HeroTier = Enums.HeroTier.BRONZE) -> Variant:
+	var tier_steps: int = maxi(0, specific_tier - base_tier)
 	match stat:
-		Enums.StatType.HP:
-			return base_HP
-		Enums.StatType.DAMAGE: # assuming your enum name maps to base_damage
-			return base_damage
-		Enums.StatType.SPEED:
-			return base_speed
-		Enums.StatType.RANGE:
-			return base_range
-		Enums.StatType.CRIT:
-			return base_crit_chance
-			
+			Enums.StatType.HP:
+				return base_HP + growth_data.hp_per_tier * tier_steps
+			Enums.StatType.DAMAGE: # assuming your enum name maps to base_damage
+				return base_damage + growth_data.damage_per_tier * tier_steps
+			Enums.StatType.SPEED:
+				return base_speed + growth_data.speed_per_tier * tier_steps
+			Enums.StatType.RANGE:
+				for tier in range(specific_tier, base_tier, -1):
+					if growth_data.new_range.has(tier):
+						return growth_data.new_range[tier]
+				return base_range
+			Enums.StatType.CRIT:
+				return base_crit_chance + growth_data.crit_chance_per_tier * tier_steps
 	return 0

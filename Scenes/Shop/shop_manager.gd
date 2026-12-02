@@ -6,7 +6,7 @@ var shop_slots: Array[ShopSlot] = []
 
 @export var shop_ui : ShopUi
 @export var max_party_size: int = 5
-@export var max_shop_size: int = 5
+@export var max_shop_size: int = 3
 
 var selected_slot: ShopSlot = null
 enum ShopPhase { IDLE, TRANSACTION, ROLLING, CLEANUP }
@@ -87,17 +87,8 @@ func sell_selected_slot() -> void:
 	var hero_to_sell: Hero = PlayerData.player_party[target_index]
 	var blueprint: HeroData = hero_to_sell.hero_data
 	
-	# Calculate dynamic refund based on the Tier (Bronze=1, Silver=2, Gold=3)
-	var refund_amount: int = 1 # Base backup cost
-	
-	match hero_to_sell.tier_component.current_tier:
-		Enums.HeroTier.BRONZE:
-			refund_amount = 1 # Cost to buy: 2
-		Enums.HeroTier.SILVER:
-			refund_amount = 2 # Cost to buy: 4
-		Enums.HeroTier.GOLD, Enums.HeroTier.LEGENDARY:
-			refund_amount = 3 # Cost to buy: 6
-			
+	var refund_amount = EconomyData.get_sell_refund(hero_to_sell.tier_component.current_tier)
+
 	# Process transaction data mutation
 	PlayerData.essence += refund_amount
 	PlayerData.player_party[target_index] = null
@@ -151,14 +142,14 @@ func execute_transaction(source_slot: ShopSlot, target_slot: ShopSlot) -> void:
 		# Guard clause, if there is an existing hero on the slot we try to drag on, we leave
 		#if target_slot.slot_item != null: return
 		current_phase = ShopPhase.TRANSACTION
-		var blueprint = incoming_data as HeroData
+		var shop_item = incoming_data as ShopItem
 		# Standard shop purchase logic
-		if not PlayerData.can_pay(blueprint.cost):
-			print("Cannot afford: ", blueprint.name)
+		if not PlayerData.can_pay(EconomyData.get_buy_cost(shop_item.current_tier)):
+			print("Cannot afford: ", shop_item.data.name)
 			current_phase = ShopPhase.IDLE
 			return
 
-		_handle_hero_placement(blueprint, source_slot, target_slot)
+		_handle_hero_placement(shop_item, source_slot, target_slot)
 		
 	current_phase = ShopPhase.IDLE
 	update_shop_UI()
@@ -175,12 +166,11 @@ func _handle_party_rearrangement(source: ShopSlot, target: ShopSlot) -> void:
 
 	# 1. Check if we can merge two existing party heroes
 	if target_hero != null:
-		var is_same_tier: bool = source_hero.tier_component.current_tier == target_hero.tier_component.current_tier
-		if is_same_tier and target_hero.tier_component.can_merge_with(source_hero.hero_data):
+		if target_hero.tier_component.can_merge_with(source_hero.hero_data, source_hero.tier_component.current_tier):
 			PlayerData.player_party[source_index] = null # Remove the consumed hero
 			target_hero.tier_component.advance_tier()
 			VisualEffects.shake_node_rotation(target)
-			print("Merged %s into tier %s!" % [target_hero.hero_data.name, target_hero.tier_component.get_tier_string()])
+			print("Merged %s into tier %s!" % [target_hero.hero_data.name, Enums.get_tier_string(target_hero.tier_component.current_tier)])
 			return
 
 	# 2. Otherwise, perform a standard swap
@@ -189,30 +179,27 @@ func _handle_party_rearrangement(source: ShopSlot, target: ShopSlot) -> void:
 	VisualEffects.shake_node_rotation(target)
 	if target_hero != null:
 		VisualEffects.shake_node_rotation(source)
-	print("Rearranged party: Swapped slot %d and slot %d." % [source.slot_number, target.slot_number])
 
-func _handle_hero_placement(blueprint: HeroData, source_slot: ShopSlot, target_slot: ShopSlot) -> void:
+func _handle_hero_placement(shop_item: ShopItem, source_slot: ShopSlot, target_slot: ShopSlot) -> void:
 	var target_index: int = target_slot.slot_number - 1
 	
 	# Create a unique runtime node instance from the shop's blueprint resource
-	var new_live_hero: Hero = Hero.create(blueprint)
 	
 	# Check if the target party slot already has a character standing there, then advance tier instead
 	var existing_hero: Hero = PlayerData.player_party[target_index]
 	if existing_hero != null:
-		var is_same_tier: bool = new_live_hero.tier_component.current_tier == existing_hero.tier_component.current_tier
-		if is_same_tier and existing_hero.tier_component.can_merge_with(blueprint):
+		if existing_hero.tier_component.can_merge_with(shop_item.data, shop_item.current_tier):
 			existing_hero.tier_component.advance_tier()
-			PlayerData.deduct_cost(blueprint.cost)
-			VisualEffects.shake_node_rotation(target_slot)
-			source_slot.slot_item = null
 		else:
 			return
 	else:
+		var new_live_hero: Hero = Hero.create(shop_item.data)
+		new_live_hero.tier_component.setup(new_live_hero, shop_item.current_tier)
 		PlayerData.player_party[target_index] = new_live_hero
-		PlayerData.deduct_cost(blueprint.cost)
-		VisualEffects.shake_node_rotation(target_slot)
-		source_slot.slot_item = null 
+	
+	PlayerData.deduct_cost(EconomyData.get_buy_cost(shop_item.current_tier))
+	VisualEffects.shake_node_rotation(target_slot)
+	source_slot.clear_slot()
 	
 
 func update_shop_UI() -> void:
@@ -231,15 +218,20 @@ func update_shop_UI() -> void:
 
 func fetch_shop_heroes() -> void:
 	print("Rolling shop slots....")
-	# 2. Update shop inventory 
-	for i in range(shop_slots.size()):
+	# Update shop inventory 
+
+	for slot in shop_slots:
 		var random_hero: HeroData = DatabaseManager.get_all_heroes_by_tribe(PlayerData.active_tribe).pick_random()
-		
 		if random_hero != null:
-			# Assign the raw data to the item state first
-			var shelf_copy = random_hero.duplicate()
-			shop_slots[i].display_item(shelf_copy)
-			shop_slots[i].UI.visible = true
+			## Add tier roll depending on stuff here in the future, separate function that checks all kinds of 
+			## stuff, decide that later.
+			var rolled_tier = random_hero.base_tier
+			if Randomizer.roll_chance(0.1):
+				var max_tier: Enums.HeroTier = Enums.HeroTier.LEGENDARY if random_hero.is_legendary_eligible else Enums.HeroTier.GOLD
+				rolled_tier = mini(rolled_tier + 1, max_tier)
+
+			var shop_item = ShopItem.new(random_hero, rolled_tier)
+			slot.display_item(shop_item)
 		else:
-			shop_slots[i].clear_slot()
+			slot.clear_slot()
 	update_shop_UI()

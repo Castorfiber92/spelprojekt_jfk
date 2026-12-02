@@ -5,9 +5,9 @@ enum Target {
 	SINGLE,    # Picks exactly N random individual targets from the pool according to settings
 	REPEAT,    # Picks exactly 1 random target, and then strikes it according to target count (fury swipes)
 	MULTI,     # Picks a primary target, then another (this CAN target the same target)
+	CHAIN,     # Picks a primary target, then jumps around randomly without striking the immediate previous target
 	CLEAVE,    # Picks adjacent targets according to our rules and strikes all instantly
 	ALL        # Hits every single valid hero in the pool unconditionally
-	#RANDOM_BOUNCE # Hits a target, then jumps to N random targets successively
 }
 enum Tribe {CRITTER, ORC, UNDEAD, GNOME, NEUTRAL}
 static var Tribe_MAP = {
@@ -18,6 +18,8 @@ static var Tribe_MAP = {
 	"neutral": Tribe.NEUTRAL
 }
 enum HeroTier { BRONZE, SILVER, GOLD, LEGENDARY }
+static func get_tier_string(tier : Enums.HeroTier) -> String:
+	return HeroTier.keys()[tier].capitalize()
 enum StatusType {
 	NEUTRAL,
 	BURN,
@@ -48,6 +50,7 @@ enum CombatPhase {IDLE,
 	}
 
 enum TriggerEvent {
+	DEFAULT,
 	ON_EXECUTE_ACTION,
 	ON_START_OF_BATTLE,
 	ON_TURN_START,
@@ -55,6 +58,7 @@ enum TriggerEvent {
 	ON_ATTACK,
 	ON_DAMAGE_DEALT,
 	ON_DAMAGE_TAKEN,
+	ON_BEFORE_DEATH,
 	ON_DEATH,
 	ON_ANY_DEATH,
 	ON_ROUND_END
@@ -70,5 +74,6 @@ const TRIGGER_STRINGS = {
 	TriggerEvent.ON_DAMAGE_DEALT: "on_damage_dealt",
 	TriggerEvent.ON_DAMAGE_TAKEN: "on_damage_taken",
 	TriggerEvent.ON_DEATH: "on_death",
+	TriggerEvent.ON_ANY_DEATH: "on_any_death",
 	TriggerEvent.ON_ROUND_END: "on_round_end"
 }

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://dx0qth5uyvro7"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_xrwne"]
-[ext_resource type="Resource" uid="uid://dqnl0460t06kg" path="res://Resources/Behaviors/Basic Actions/Custom Actions/cast_basic_bat_intoxicator.tres" id="2_06d1b"]
+[ext_resource type="Resource" uid="uid://dqnl0460t06kg" path="res://Resources/Behaviors/Basic Actions/Custom Actions/Orc/cast_basic_bat_intoxicator.tres" id="2_06d1b"]
 [ext_resource type="Resource" uid="uid://d304k5oh1gpbt" path="res://Resources/Leveling and experience/Basic Growth/growth_data_basic.tres" id="3_06d1b"]
 [ext_resource type="Script" uid="uid://cg6we33ta62qy" path="res://Scripts/Heroes/HeroData.gd" id="3_r476a"]
 [ext_resource type="SpriteFrames" uid="uid://cvaffewfksjiu" path="res://Graphics/Hero Sprites/Orc/bat_intoxicator_sprites.tres" id="4_shpuw"]

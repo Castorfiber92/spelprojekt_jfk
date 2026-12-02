@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1wnhcqxhdqs1"
-path="res://.godot/imported/Vampiric Crawler.png-ef8eaa4706dd80d0453493fd21fce4a8.ctex"
+path="res://.godot/imported/Cave Crawler.png-1fda6ed9ab7cc9ece1549819cc9463ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/Hero Sprites/Undead/Vampiric Crawler.png"
-dest_files=["res://.godot/imported/Vampiric Crawler.png-ef8eaa4706dd80d0453493fd21fce4a8.ctex"]
+source_file="res://Graphics/Hero Sprites/Undead/Cave Crawler.png"
+dest_files=["res://.godot/imported/Cave Crawler.png-1fda6ed9ab7cc9ece1549819cc9463ab.ctex"]
 
 [params]
 

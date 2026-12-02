@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://bnp2d4uhppd56"]
+
+[ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_pwo1c"]
+[ext_resource type="Script" uid="uid://buinscdaux4ud" path="res://Resources/Behaviors/Passive Abilities/Base Scripts/Critter/hibernate_behavior.gd" id="2_t7nis"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_e5g1d"]
+
+[resource]
+script = ExtResource("2_t7nis")
+value = 1
+behaviors_to_apply = Array[ExtResource("1_pwo1c")]([null])
+metadata/_custom_type_script = "uid://bt0hkg8yll1x2"

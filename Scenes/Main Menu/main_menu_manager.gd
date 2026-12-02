@@ -1,6 +1,9 @@
 extends Control
 class_name MainMenuManager
 
+## FOR TESTING ONLY
+@export var game_speed_multiplier = 2
+
 var TRIBE_ORDER: Array[Enums.Tribe] = [
 	Enums.Tribe.CRITTER,
 	Enums.Tribe.GNOME,
@@ -24,9 +27,11 @@ func connect_ui_elements() -> void:
 			button.pressed.connect(on_button_pressed.bind(assigned_tribe))
 
 func on_button_pressed(selected_tribe: Enums.Tribe) -> void:
+	## FOR TESTING ONLY HERE
+	Engine.time_scale = game_speed_multiplier
 	print("Loading party for tribe: ", Enums.Tribe.keys()[selected_tribe])
 	PlayerData.active_tribe = selected_tribe
-	load_random_party_by_tribe(selected_tribe)
+	#load_random_party_by_tribe(selected_tribe)
 	get_tree().change_scene_to_packed(Preloads.overworld_scene)
 	
 func load_random_party_by_tribe(target_tribe: Enums.Tribe) -> void:

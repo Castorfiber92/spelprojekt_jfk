@@ -2,12 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_cjr1e"]
 [ext_resource type="Script" uid="uid://d4igq00opuk1n" path="res://Resources/Behaviors/Basic Actions/Base Scripts/action_basic.gd" id="2_cjr1e"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_fyn22"]
+
+[sub_resource type="Resource" id="Resource_tw6hu"]
+script = ExtResource("3_fyn22")
+allow_self = true
+target_count = 2
+range = 1
+metadata/_custom_type_script = "uid://vyj2of1qjwbf"
 
 [resource]
 script = ExtResource("2_cjr1e")
 action_profile = 1
-allow_self = true
-target_count = 2
+targeting = Dictionary[int, ExtResource("3_fyn22")]({
+1: SubResource("Resource_tw6hu")
+})
 trigger_on_innate_crit = true
 base_stacks = 1
 status_type = 5

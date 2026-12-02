@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Ghost" format=3 uid="uid://dxsbyodfua6wg"]
+
+[ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_3bry4"]
+[ext_resource type="Script" uid="uid://cek1wdmjh0f25" path="res://Resources/Behaviors/Passive Abilities/Base Scripts/Neutral/ghost_behavior.gd" id="2_cnovh"]
+
+[resource]
+script = ExtResource("2_cnovh")
+base_stacks = 1
+add_stacks = false
+metadata/_custom_type_script = "uid://cek1wdmjh0f25"

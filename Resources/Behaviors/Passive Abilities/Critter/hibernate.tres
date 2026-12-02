@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="passive_hibernate" format=3 uid="uid://bo8hgylsmuoan"]
+
+[ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_aovml"]
+[ext_resource type="Resource" uid="uid://d4kbjfrvr0noj" path="res://Resources/Behaviors/Effects/Debuffs/Gnome/status_stun/status_stun(+2).tres" id="2_05pjt"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="2_08r8j"]
+[ext_resource type="Script" uid="uid://buinscdaux4ud" path="res://Resources/Behaviors/Passive Abilities/Base Scripts/Critter/hibernate_behavior.gd" id="3_05pjt"]
+
+[resource]
+script = ExtResource("3_05pjt")
+modification_priority = 100
+base_stacks = 1
+add_stacks = false
+behaviors_to_apply = Array[ExtResource("1_aovml")]([ExtResource("2_05pjt")])
+metadata/_custom_type_script = "uid://bcw4j0oepkgpb"

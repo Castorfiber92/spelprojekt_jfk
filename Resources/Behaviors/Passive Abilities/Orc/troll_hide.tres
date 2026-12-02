@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="Status_trollhide" format=3 uid="uid://ca7kynglq76uv"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_a5hth"]
-[ext_resource type="Script" uid="uid://uboa6xxcflnh" path="res://Resources/Behaviors/Effects/Buffs/Base Scripts/status_troll_hide.gd" id="2_b5nem"]
+[ext_resource type="Script" uid="uid://uboa6xxcflnh" path="res://Resources/Behaviors/Passive Abilities/Base Scripts/Orc/trollhide_behavior.gd" id="2_b5nem"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_b5nem"]
 
 [resource]
 script = ExtResource("2_b5nem")
 value = 1
 min_value = 1
 max_value = 2
-target_team = 2
 trigger_on_innate_crit = true
 animation = ""
 name = "Trollhide"

@@ -37,7 +37,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var current_scene = get_tree().current_scene
 		if current_scene:
 			var scene_file = current_scene.scene_file_path.get_file().to_lower()
-			# Bails out instantly if we are already inside the Overworld scene
+			# Bails out instantly if we are already inside the Overworld scene, SET THIS TO PLAYERPARTY INSTEAD
 			if "overworld" in scene_file or current_scene.name.to_lower() == "overworldmanager":
 				return 
 		
@@ -47,4 +47,4 @@ func _unhandled_input(event: InputEvent) -> void:
 				current_scene.emergency_exit_to_overworld()
 			else:
 				print("GameManager HOTKEY: Escape pressed! Bypassing scene loop and returning to Overworld...")
-				get_tree().change_scene_to_file("res://Scripts/Overworld/OverworldManager.tscn")
+				get_tree().change_scene_to_packed(Preloads.overworld_scene)

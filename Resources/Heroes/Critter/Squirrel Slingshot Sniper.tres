@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://diqa1xgp7fjr8"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_rs6jf"]
+[ext_resource type="Resource" uid="uid://bnp2d4uhppd56" path="res://Resources/Behaviors/Passive Abilities/Critter/lock_on.tres" id="2_cer13"]
 [ext_resource type="Resource" uid="uid://3ysv4ls6by1l" path="res://Resources/Behaviors/Basic Actions/attack_multi.tres" id="2_rs6jf"]
 [ext_resource type="Resource" uid="uid://d304k5oh1gpbt" path="res://Resources/Leveling and experience/Basic Growth/growth_data_basic.tres" id="3_11xve"]
 [ext_resource type="Script" uid="uid://cg6we33ta62qy" path="res://Scripts/Heroes/HeroData.gd" id="3_cer13"]
@@ -13,6 +14,7 @@ base_damage = 2
 base_speed = 2
 base_range = 1
 base_action = ExtResource("2_rs6jf")
+abilities = Array[ExtResource("1_rs6jf")]([ExtResource("2_cer13")])
 growth_data = ExtResource("3_11xve")
 name = "Squirrel Slingshot Sniper"
 sprites = ExtResource("4_h58dp")

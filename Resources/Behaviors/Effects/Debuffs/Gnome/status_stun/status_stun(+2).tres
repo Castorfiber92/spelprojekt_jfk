@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="status_stun" format=3 uid="uid://d4kbjfrvr0noj"]
+
+[ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_x3o3g"]
+[ext_resource type="Script" uid="uid://bj3rxrnwnwnb0" path="res://Resources/Behaviors/Effects/Debuffs/Base Scripts/status_stun_basic.gd" id="2_doby2"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_hc811"]
+
+[sub_resource type="Resource" id="Resource_04ub2"]
+script = ExtResource("3_hc811")
+target_team = 2
+metadata/_custom_type_script = "uid://vyj2of1qjwbf"
+
+[resource]
+script = ExtResource("2_doby2")
+type = 2
+targeting = Dictionary[int, ExtResource("3_hc811")]({
+4: SubResource("Resource_04ub2")
+})
+base_stacks = 2
+blocks_action = true
+name = "Stunned"
+metadata/_custom_type_script = "uid://bj3rxrnwnwnb0"

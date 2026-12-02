@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_e3e7h"]
 [ext_resource type="Script" uid="uid://do3uy17ek43s8" path="res://Resources/Behaviors/Effects/Buffs/Base Scripts/status_armor_basic.gd" id="2_wix84"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_bibth"]
 
 [resource]
 script = ExtResource("2_wix84")
 type = 2
-target_team = 2
 base_stacks = 1
 status_type = 5
 name = "Armored"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="passive_siphon_soul" format=3 uid="uid://dflfw1rr0hjlv"]
+
+[ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_1qusb"]
+[ext_resource type="Script" uid="uid://dc1q6554gedtj" path="res://Resources/Behaviors/Passive Abilities/Base Scripts/Orc/siphon_soul_behavior.gd" id="2_56hpv"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="3_aitkj"]
+
+[sub_resource type="Resource" id="Resource_4oxru"]
+script = ExtResource("3_aitkj")
+range = 3
+metadata/_custom_type_script = "uid://vyj2of1qjwbf"
+
+[resource]
+script = ExtResource("2_56hpv")
+targeting = Dictionary[int, ExtResource("3_aitkj")]({
+7: SubResource("Resource_4oxru")
+})
+add_stacks = false
+name = "Siphon Soul"
+metadata/_custom_type_script = "uid://dc1q6554gedtj"

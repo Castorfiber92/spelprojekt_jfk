@@ -15,10 +15,10 @@ func execute(_manager: CombatManager) -> void:
 	
 	# 2. Swap HP values safely clamped to each hero's specific Max HP limits
 	var target_max_hp = target.hero.get_base_stat(Enums.StatType.HP)
-	target.hero.current_stats[Enums.StatType.HP] = clampi(old_source_hp, 0, target_max_hp)
+	target.hero.current_hp = clampi(old_source_hp, 0, target_max_hp)
 	
 	var source_max_hp = source.hero.get_base_stat(Enums.StatType.HP)
-	source.hero.current_stats[Enums.StatType.HP] = clampi(old_target_hp, 0, source_max_hp)
+	source.hero.current_hp = clampi(old_target_hp, 0, source_max_hp)
 	
 	# 3. BROADCAST GLOBALLY: Shouts out what just happened so items or trackers can hear it
 	var target_delta = old_target_hp - target.hero.get_current_stat(Enums.StatType.HP)

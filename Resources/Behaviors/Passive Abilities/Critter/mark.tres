@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_ndhiu"]
 [ext_resource type="Resource" uid="uid://c6pbdatpix4jh" path="res://Resources/Behaviors/Effects/Debuffs/Critter/status_mark/status_mark.tres" id="2_kwhw5"]
 [ext_resource type="Script" uid="uid://bkqfvtirw6whu" path="res://Resources/Behaviors/Passive Abilities/Base Scripts/infuse_buff_basic_behavior/infuse_buffs_basic_behavior.gd" id="2_nruh0"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="4_ywip1"]
 
 [resource]
 script = ExtResource("2_nruh0")
-target_team = 1
 add_stacks = false
 behaviors_to_apply = Array[ExtResource("1_ndhiu")]([ExtResource("2_kwhw5")])
 name = "Mark"

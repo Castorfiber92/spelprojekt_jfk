@@ -14,9 +14,8 @@ var active_passives: Array[Behavior] = []  # Elements whose data.type == PASSIVE
 
 ## Stores the clean, permanent stats scaled by level-ups
 var runtime_base_stats: Dictionary = {}
+var current_hp: int
 
-## Stores the temporary active modifications or current values during battle
-var current_stats: Dictionary = {}
 
 static func create(data: HeroData) -> Hero:
 	var new_hero = Hero.new()
@@ -51,25 +50,24 @@ func initialize_data() -> void:
 	tier_component = HeroTierComponent.new()
 	
 	tier_component.setup(self)
-	reset_temporary_data()
 	initialize_runtime_stats()
+	reset_temporary_data()
 
 func initialize_runtime_stats() -> void:
 	# Assuming Enums.StatType contains MAX_HP, ATTACK, DEFENSE, etc.
 	for stat in Enums.StatType.values():
 		# Fetch the flat starting values from your immutable resource file
-		var base_val = hero_data.get_starting_stat(stat) 
+		var base_val = hero_data.get_base_stat(stat) 
 		
 		runtime_base_stats[stat] = base_val
-		current_stats[stat] = base_val
+	current_hp = get_base_stat(Enums.StatType.HP)
 
 func prepare_for_combat():
-	reset_temporary_data()
 	clear_temporary_buffs()
+	reset_temporary_data()
 
 func reset_temporary_data():
-	for stat in Enums.StatType.values():
-		current_stats[stat] = runtime_base_stats.get(stat, 0)
+	current_hp = get_base_stat(Enums.StatType.HP)
 	has_acted = false
 	
 func clear_temporary_buffs():
@@ -86,10 +84,8 @@ func _on_round_ended(manager: CombatManager) -> void:
 
 func take_damage(damage : int, source, manager) -> void:
 	var active_max_hp = get_base_stat(Enums.StatType.HP)
-	## Does this check for behavior increases stats?
-	var old_hp = get_current_stat(Enums.StatType.HP)
-	current_stats[Enums.StatType.HP] = clampi(old_hp - damage, 0, active_max_hp)
-	
+	var old_hp = current_hp
+	current_hp = clampi(old_hp - damage, 0, active_max_hp)
 	print(hero_data.name, " takes ", damage, " damage from ", source.hero.hero_data.name if source and source.hero else "unknown")
 	var local_slot = manager.hero_to_slot_map.get(self)
 	var context = CombatContext.new(local_slot, [], manager)
@@ -100,9 +96,9 @@ func take_damage(damage : int, source, manager) -> void:
 		
 func heal_HP(value : int, source : HeroSlot) -> void:
 	var active_max_hp = get_base_stat(Enums.StatType.HP)
-	var old_hp = get_current_stat(Enums.StatType.HP)
-	current_stats[Enums.StatType.HP] = clampi(old_hp + value, 0, active_max_hp)
-	var actual_healed = get_current_stat(Enums.StatType.HP) - old_hp
+	var old_hp = current_hp
+	current_hp = clampi(old_hp + value, 0, active_max_hp)
+	var actual_healed = current_hp - old_hp
 	print(hero_data.name, " heals for ", actual_healed)
 	#trigger_behavior_event(Enums.TriggerEvent.ON_HEAL,[],manager)
 	GameEvents.hero_healed.emit(self, source, actual_healed)
@@ -138,11 +134,8 @@ func remove_behavior(behavior_instance: Behavior) -> void:
 	else:
 		active_passives.erase(behavior_instance)
 
-
-
 func trigger_behavior_event(event_type: Enums.TriggerEvent, combat_context: CombatContext, manager: CombatManager) -> void:
-	# Fixed Bug 2: Receives the pre-built CombatContext directly, ensuring zero signature parsing conflicts
-	for b in active_passives:
+	for b in active_passives.duplicate():
 		b.route_to_matching_hook(event_type, combat_context, null)
 
 func get_base_stat(stat_type: Enums.StatType) -> Variant:
@@ -159,7 +152,7 @@ func get_base_stat(stat_type: Enums.StatType) -> Variant:
 	var stat_wrapper = { "value": final_value }
 	## This check should maybe not be here, but let behaviors just add stats someplace else
 	for behavior in stat_modifiers:
-		if behavior.data.has_method("_execute_stat_modification"):
+		if behavior.active_hooks.has("_execute_stat_modification"):
 			behavior.data._execute_stat_modification(stat_wrapper)
 	final_value = stat_wrapper["value"]
 	
@@ -173,13 +166,9 @@ func get_base_stat(stat_type: Enums.StatType) -> Variant:
 	return final_value
 
 func get_current_stat(stat_type: Enums.StatType) -> Variant:
-	var final_value = current_stats.get(stat_type, 0)
-	var stat_wrapper = { "value": final_value }
-	for behavior in stat_modifiers:
-		if behavior.data.has_method("_execute_stat_modification"):
-			behavior.data._execute_stat_modification(stat_wrapper)
-	final_value = stat_wrapper["value"]
-	return final_value
+	if stat_type == Enums.StatType.HP:
+		return current_hp
+	return get_base_stat(stat_type)
 
 func get_behaviors() -> Array[Behavior]:
 	# Combines both for the UI layer to draw status icons smoothly

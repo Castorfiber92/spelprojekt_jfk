@@ -1,5 +1,6 @@
 bash(broom_basher)
-burn(troll_ranger)
 damage(-1)
+ghost
+lock_on
 mark
-summon(skeleton_king)
+summon_skeleton_prince

@@ -1,12 +1,29 @@
-[gd_resource type="Resource" script_class="status_curse_basic_behavior" format=3 uid="uid://6587xlssfxrs"]
+[gd_resource type="Resource" script_class="status_curse" format=3 uid="uid://6587xlssfxrs"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_r73yg"]
 [ext_resource type="Resource" uid="uid://c1o4hvrsdmv13" path="res://Resources/Behaviors/Passive Abilities/Undead/damage(-1).tres" id="2_git8h"]
 [ext_resource type="Script" uid="uid://b7nodxm8x8xc2" path="res://Resources/Behaviors/Effects/Debuffs/Base Scripts/status_curse_basic.gd" id="2_iiqku"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="4_4s3xh"]
+
+[sub_resource type="Resource" id="Resource_m6akh"]
+script = ExtResource("4_4s3xh")
+target_team = 2
+target_type = 4
+target_count = 3
+metadata/_custom_type_script = "uid://vyj2of1qjwbf"
+
+[sub_resource type="Resource" id="Resource_30jxe"]
+script = ExtResource("4_4s3xh")
+target_team = 2
+metadata/_custom_type_script = "uid://vyj2of1qjwbf"
 
 [resource]
 script = ExtResource("2_iiqku")
 type = 2
+targeting = Dictionary[int, ExtResource("4_4s3xh")]({
+8: SubResource("Resource_m6akh"),
+10: SubResource("Resource_30jxe")
+})
 base_stacks = 1
 status_type = 4
 behaviors_to_apply = Array[ExtResource("1_r73yg")]([ExtResource("2_git8h")])

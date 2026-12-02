@@ -29,26 +29,25 @@ func display_item(new_item: Variant) -> void:
 		UI.visible = true
 		
 		# --- CASE A: This slot is acting as a Shop Shelf (Resource) ---
-		if slot_item is PurchaseableData:
-			cost_label.text = str(slot_item.cost)
-			
+		if slot_item is ShopItem:
+			cost_label.text = str(EconomyData.get_buy_cost(slot_item.current_tier))
 			# HeroData is a sub-class of PurchaseableData, but uses SpriteFrames instead of a flat texture
-			if slot_item is HeroData:
-				dmg_label.text = str(slot_item.base_damage)
-				hp_label.text = str(slot_item.base_HP)
-				tier_label.text = Enums.HeroTier.keys()[slot_item.base_tier].capitalize()
+			if slot_item.data is HeroData:
+				dmg_label.text = str(slot_item.data.get_base_stat(Enums.StatType.DAMAGE, slot_item.current_tier))
+				hp_label.text = str(slot_item.data.get_base_stat(Enums.StatType.HP, slot_item.current_tier))
+				tier_label.text = Enums.get_tier_string(slot_item.get_tier()) 
 				# Pull the default idle frame from your generated SpriteFrames asset
-				if slot_item.sprites and slot_item.sprites.has_animation("idle"):
-					sprite.texture = slot_item.sprites.get_frame_texture("idle", 0)
-			else:
+				if slot_item.data.sprites and slot_item.data.sprites.has_animation("idle"):
+					sprite.texture = slot_item.data.sprites.get_frame_texture("idle", 0)
+			#else:
 				# Standard non-hero purchaseables use the default flat texture property
-				sprite.texture = slot_item.texture
+				#sprite.texture = slot_item.data.texture
 				
 		# --- CASE B: This slot is acting as a Player Bench (Live Node) ---
 		elif slot_item is Hero:
 			# Pull static visual data from the nested resource blueprint
-			cost_label.text = str(slot_item.hero_data.cost)
-			tier_label.text = slot_item.tier_component.get_tier_string()
+			cost_label.text = str(EconomyData.get_sell_refund(slot_item.tier_component.current_tier))
+			tier_label.text = Enums.get_tier_string(slot_item.tier_component.current_tier) 
 			if slot_item.hero_data and slot_item.hero_data.sprites:
 				sprite.texture = slot_item.hero_data.sprites.get_frame_texture("idle", 0)
 			
