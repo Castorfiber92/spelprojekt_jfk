@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://b7h27lgci1lhk"]
 
-[ext_resource type="Texture2D" uid="uid://b1wnhcqxhdqs1" path="res://Graphics/Hero Sprites/Undead/Vampiric Crawler.png" id="1_g6lfv"]
+[ext_resource type="Texture2D" uid="uid://b1wnhcqxhdqs1" path="res://Graphics/Hero Sprites/Undead/Cave Crawler.png" id="1_g6lfv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_88cc5"]
 atlas = ExtResource("1_g6lfv")

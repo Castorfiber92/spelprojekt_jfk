@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://hdpjaf7iiama"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_de2ar"]
-[ext_resource type="Resource" uid="uid://dflfw1rr0hjlv" path="res://Resources/Behaviors/Effects/Buffs/Orc/status_siphon_soul.tres" id="2_8g0eg"]
+[ext_resource type="Resource" uid="uid://dflfw1rr0hjlv" path="res://Resources/Behaviors/Passive Abilities/Orc/siphon_soul.tres" id="2_8g0eg"]
 [ext_resource type="Resource" uid="uid://c6ixr6o3yurip" path="res://Resources/Behaviors/Basic Actions/attack_basic.tres" id="2_8wcox"]
 [ext_resource type="Script" uid="uid://cg6we33ta62qy" path="res://Scripts/Heroes/HeroData.gd" id="3_8g0eg"]
 [ext_resource type="Resource" uid="uid://d304k5oh1gpbt" path="res://Resources/Leveling and experience/Basic Growth/growth_data_basic.tres" id="4_8g0eg"]

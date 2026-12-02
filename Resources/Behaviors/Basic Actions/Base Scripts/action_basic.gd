@@ -15,7 +15,7 @@ func on_execute_action(combatContext: CombatContext, executor: Behavior, attack_
 		
 		match action_profile:
 			ActionType.ATTACK:
-				var effect = executor.create_effect(DamageEffect, target, source_slot)
+				var effect = executor.create_effect(DamageEffect, target, source_slot, true)
 				effect.is_crit = rolled_a_crit
 				
 				var final_damage = source_slot.hero.get_base_stat(Enums.StatType.DAMAGE)
@@ -27,7 +27,7 @@ func on_execute_action(combatContext: CombatContext, executor: Behavior, attack_
 				GameEvents.effect_created.emit(effect)
 				
 			ActionType.CAST:
-				var effect = executor.create_effect(BuffEffect, target, source_slot)
+				var effect = executor.create_effect(BuffEffect, target, source_slot, true)
 				effect.is_crit = rolled_a_crit
 
 				for b in effect.buffs:

@@ -1,5 +1,5 @@
 extends BehaviorData
-class_name Status_ArmorBehavior
+class_name status_armor
 
 func modify_incoming_effect(effect : CombatEffect, executor: Behavior):
 	# Reduce stacks accordingly to damage, only if it is a damaging effect

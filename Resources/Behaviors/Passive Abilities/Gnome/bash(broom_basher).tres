@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="InfuseBuffsModifier" format=3 uid="uid://b7b4q5if8nhmi"]
 
 [ext_resource type="Script" uid="uid://bcw4j0oepkgpb" path="res://Scripts/Behaviors/Base/BehaviorData.gd" id="1_g0lq6"]
-[ext_resource type="Resource" uid="uid://bejtkqbw62x76" path="res://Resources/Behaviors/Effects/Debuffs/Gnome/status_stun/status_stun.tres" id="2_taskv"]
+[ext_resource type="Resource" uid="uid://bejtkqbw62x76" path="res://Resources/Behaviors/Effects/Debuffs/Gnome/status_stun/status_stun(+1).tres" id="2_taskv"]
 [ext_resource type="Script" uid="uid://bkqfvtirw6whu" path="res://Resources/Behaviors/Passive Abilities/Base Scripts/infuse_buff_basic_behavior/infuse_buffs_basic_behavior.gd" id="3_g0lq6"]
+[ext_resource type="Script" uid="uid://vyj2of1qjwbf" path="res://Resources/Behaviors/Targeting/TargetingProfile.gd" id="4_lc6ic"]
 
 [resource]
 script = ExtResource("3_g0lq6")
-target_team = 1
 trigger_on_innate_crit = true
 add_stacks = false
 behaviors_to_apply = Array[ExtResource("1_g0lq6")]([ExtResource("2_taskv")])

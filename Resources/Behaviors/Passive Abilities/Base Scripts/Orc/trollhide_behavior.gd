@@ -1,5 +1,5 @@
 extends BehaviorData
-class_name Status_trollhide
+class_name passive_trollhide
 
 # Value is how much damage reduction we do
 # Max value is how much total healing/round we allow

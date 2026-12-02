@@ -7,6 +7,7 @@
 texture = ExtResource("1_wf024")
 
 [resource]
+Button/font_sizes/font_size = 31
 Label/font_sizes/font_size = 24
 Label/fonts/font = ExtResource("1_b1b20")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_b1b20")

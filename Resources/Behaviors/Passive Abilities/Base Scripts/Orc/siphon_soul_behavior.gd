@@ -1,5 +1,5 @@
 extends BehaviorData
-class_name Status_siphon_soul
+class_name passive_siphon_soul
 
 func on_damage_taken(combatContext: CombatContext, executor: Behavior, attack_history: Variant = null):
 	var runtime_owner = executor.owner_hero

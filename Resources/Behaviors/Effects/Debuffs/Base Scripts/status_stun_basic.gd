@@ -1,5 +1,5 @@
 extends BehaviorData
-class_name status_stun_basic_behavior
+class_name status_stun
 
 func on_turn_start(combatContext: CombatContext, executor: Behavior, attack_history: Variant = null) -> void:
 	executor.current_stacks -= 1

@@ -5,7 +5,6 @@ class_name SummonBehavior
 @export var hero_to_summon : HeroData
 
 func on_death(combatContext: CombatContext, executor: Behavior, attack_history: Variant = null) -> void:
-	print("ANYBODY HERE?")
 	if hero_to_summon == null: return
 	
 	var runtime_owner = executor.owner_hero
